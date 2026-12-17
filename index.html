@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Tomorrowland Thailand | Official Festival Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="color.css">
+    <style>
+        /* Additional styles for admin panel */
+        .users-section, .carts-section {
+            background: linear-gradient(135deg, #1a0f3a, #0d0722);
+            padding: 20px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+        }
+        .user-card {
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 3px solid #0dbb7a;
+        }
+        .cart-card {
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 3px solid #ff66ff;
+        }
+        .section-title {
+            color: #ff99ff;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+    </style>
+</head>
+<body>
+<div class="cosmic-bg"></div>
+
+<header>
+    <div class="logo">✨ TOMORROWLAND THAILAND</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="tickets.html">Tickets</a>
+        <a href="lineup.html">Lineup</a>
+        <a href="contact.html">Connect</a>
+        <span id="userInfoSpan" style="color: #0dbb7a; font-weight: 600;"></span>
+        <a href="#" id="loginLink" style="color: #0dbb7a;">Login</a>
+        <a href="#" id="registerLink" style="color: #facc15;">Register</a>
+        <a href="#" id="logoutLink" style="color: #ff6688; display: none;">Logout</a>
+        <a href="#" id="openAdminBtn" class="admin-link"><i class="fas fa-crown"></i> Admin</a>
+        <a href="cart.html" class="cart-icon" style="position: relative;">
+            <i class="fas fa-shopping-cart"></i> 
+            <span id="navCartBadge" class="cart-badge" style="display: none;">0</span>
+        </a>
+    </nav>
+    <button class="buy-btn" onclick="window.location.href='tickets.html'"><i class="fas fa-ticket-alt"></i> Get Tickets</button>
+</header>
+
+<!-- Hero section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="festival-year">🌟 TOMORROWLAND THAILAND 2026 🌟</p>
+        <h1>LIVE TODAY <br> LOVE TOMORROW</h1>
+        <p class="description">The most iconic electronic dance music festival returns to Chonburi. Be part of the magic.</p>
+        <div class="event-info">
+            <div><h3>10 - 12 DEC 2026</h3><p>Chonburi, Thailand</p></div>
+            <div><h3 id="totalAttendees">184K+</h3><p>Festival Family</p></div>
+        </div>
+        <button class="main-btn" onclick="window.location.href='tickets.html'"><i class="fas fa-music"></i> Secure Your Pass</button>
+    </div>
+    <div class="countdown-box">
+        <h2>🎧 COUNTDOWN</h2>
+        <div class="countdown">
+            <div><span id="days">00</span><p>Days</p></div>
+            <div><span id="hours">00</span><p>Hours</p></div>
+            <div><span id="minutes">00</span><p>Mins</p></div>
+            <div><span id="seconds">00</span><p>Secs</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT THE REALM SECTION -->
+<section class="home-about">
+    <div class="home-about-text">
+        <h2>ENTER THE REALM</h2>
+        <p>Tomorrowland Thailand brings the magic of the world's most spectacular dance music festival to the lush, vibrant landscapes of Chonburi. Prepare for a mesmerizing journey filled with groundbreaking stage designs, immersive art installations, and the finest electronic music artists across the globe.</p>
+        <p>Join the People of Tomorrow and unite in a world where music, love, and unity reign supreme.</p>
+        <a href="lineup.html" class="buy-btn" style="display: inline-block; text-decoration: none; margin-top: 10px;">Explore the Lineup</a>
+    </div>
+    <div class="home-about-img">
+        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1000" alt="Festival Crowd with Lasers">
+    </div>
+</section>
+
+<!-- LATEST NEWS -->
+<section class="home-news">
+    <h2 style="margin-bottom: 40px;">LATEST TRANSMISSIONS</h2>
+    <div class="news-grid">
+        <div class="news-card">
+            <span class="news-date">OCTOBER 15, 2025</span>
+            <h3>Phase 1 Lineup Revealed</h3>
+            <p>The first wave of artists for Tomorrowland Thailand has landed. Featuring Martin Garrix, Tiësto, and more. Prepare for madness.</p>
+            <a href="lineup.html" class="news-link">View Full Lineup <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="news-card">
+            <span class="news-date">SEPTEMBER 20, 2025</span>
+            <h3>Global Journey Packages</h3>
+            <p>Travel the world with the People of Tomorrow. Global Journey flight and hotel packages are officially sold out. Standard passes remain.</p>
+            <a href="tickets.html" class="news-link">Check Ticket Status <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="news-card">
+            <span class="news-date">AUGUST 05, 2025</span>
+            <h3>Theme Announcement</h3>
+            <p>We are proud to unveil this year's theme: The Book of Wisdom. Get ready to turn the page and step into an unwritten chapter.</p>
+            <a href="contact.html" class="news-link">Join the Newsletter <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Subscribe & Contact -->
+<section class="contact" id="contact">
+    <h2>📧 STAY IN THE LOOP</h2>
+    <form id="subscribeForm">
+        <input type="email" id="subEmail" placeholder="your@email.com" required>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe Now</button>
+    </form>
+    <p style="margin-top: 30px; opacity:0.7;">Get exclusive presale codes & lineup drops first.</p>
+</section>
+
+<footer>
+    <p>© 2026 Tomorrowland Thailand — Unity. Euphoria. Eternal Magic.</p>
+</footer>
+
+<!-- USER LOGIN MODAL -->
+<div id="userLoginModal" class="nexus-modal" style="display: none;">
+    <div class="nexus-card" style="max-width: 400px;">
+        <h1><i class="fas fa-user-circle"></i> WELCOME BACK</h1>
+        <p>Login to access your tickets and exclusive content</p>
+        <form id="userLoginForm">
+            <input type="text" id="loginUsernameOrEmail" class="nexus-input" placeholder="Username or Email" autocomplete="off" required>
+            <input type="password" id="loginUserPassword" class="nexus-input" placeholder="Password" required>
+            <button type="submit" class="nexus-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <div id="userLoginErrorMsg" class="error-msg"></div>
+        </form>
+        <p style="margin-top: 20px; font-size: 13px;">Don't have an account? <a href="#" id="switchToRegister" style="color: #ff44ff;">Register here</a></p>
+        <a href="#" id="closeUserLoginModal" class="return-link">← Cancel</a>
+    </div>
+</div>
+
+<!-- USER REGISTER MODAL -->
+<div id="userRegisterModal" class="nexus-modal" style="display: none;">
+    <div class="nexus-card" style="max-width: 400px;">
+        <h1><i class="fas fa-user-plus"></i> JOIN THE REALM</h1>
+        <p>Create your Tomorrowland account</p>
+        <form id="userRegisterForm">
+            <input type="text" id="regUsername" class="nexus-input" placeholder="Username" autocomplete="off" required>
+            <input type="email" id="regEmail" class="nexus-input" placeholder="Email" required>
+            <input type="password" id="regPassword" class="nexus-input" placeholder="Password" required>
+            <input type="password" id="regConfirmPassword" class="nexus-input" placeholder="Confirm Password" required>
+            <button type="submit" class="nexus-btn"><i class="fas fa-check-circle"></i> Register</button>
+            <div id="userRegisterErrorMsg" class="error-msg"></div>
+        </form>
+        <p style="margin-top: 20px; font-size: 13px;">Already have an account? <a href="#" id="switchToLogin" style="color: #ff44ff;">Login here</a></p>
+        <a href="#" id="closeUserRegisterModal" class="return-link">← Cancel</a>
+    </div>
+</div>
+
+<!-- NEXUS LOGIN MODAL (Admin) -->
+<div id="nexusModal" class="nexus-modal" style="display: none;">
+    <div class="nexus-card">
+        <h1><i class="fas fa-shield-alt"></i> NEXUS ACCESS</h1>
+        <p>Authorized personnel only.</p>
+        <input type="text" id="loginUsername" class="nexus-input" placeholder="Username" autocomplete="off">
+        <input type="password" id="loginPassword" class="nexus-input" placeholder="Password">
+        <button id="nexusLoginBtn" class="nexus-btn"><i class="fas fa-key"></i> Initialize</button>
+        <div id="loginErrorMsg" class="error-msg"></div>
+        <a href="#" id="closeNexusBtn" class="return-link">← Return to Main Site</a>
+    </div>
+</div>
+
+<!-- ADMIN PANEL (Protected) -->
+<div id="adminPanel" class="admin-panel">
+    <div class="admin-container">
+        <div class="admin-header">
+            <h2><i class="fas fa-database"></i> ADMIN NEXUS · COMPLETE CONTROL</h2>
+            <div class="admin-header-buttons">
+                <button class="admin-logout-btn" id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                <button class="close-admin" id="closeAdminBtn"><i class="fas fa-times-circle"></i> Close Dashboard</button>
+            </div>
+        </div>
+        
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+            <div class="stat-card"><h3>📧 Subscribers</h3><p id="subCount" style="font-size:2rem;">0</p></div>
+            <div class="stat-card"><h3>🎫 Total Sales</h3><p id="soldCount" style="font-size:2rem;">0</p></div>
+            <div class="stat-card"><h3>🎤 Artists</h3><p id="artistCount" style="font-size:2rem;">0</p></div>
+            <div class="stat-card"><h3>👥 Total Users</h3><p id="userCount" style="font-size:2rem;">0</p></div>
+            <div class="stat-card"><h3>🛒 Active Carts</h3><p id="cartCount" style="font-size:2rem;">0</p></div>
+        </div>
+
+        <!-- SECTION 1: ALL REGISTERED USERS -->
+        <div class="users-section">
+            <h3 class="section-title"><i class="fas fa-users"></i> 👥 ALL REGISTERED USERS</h3>
+            <p style="margin-bottom: 15px; opacity: 0.7;">Manage all user accounts (Total: <span id="userTotalDisplay">0</span> users)</p>
+            <div id="allUsersContainer" style="max-height: 400px; overflow-y: auto;"></div>
+        </div>
+
+        <!-- SECTION 2: ALL USER CARTS -->
+        <div class="carts-section">
+            <h3 class="section-title"><i class="fas fa-shopping-cart"></i> 🛒 ALL USER CARTS</h3>
+            <p style="margin-bottom: 15px; opacity: 0.7;">View and manage all shopping carts from every user session</p>
+            <div id="allCartsContainer" style="max-height: 400px; overflow-y: auto;"></div>
+            <div style="margin-top: 15px;">
+                <button id="clearAllCartsBtn" class="admin-submit" style="background: #ff4466;"><i class="fas fa-trash-alt"></i> Clear All Carts</button>
+                <button id="refreshCartsBtn" class="admin-submit"><i class="fas fa-sync-alt"></i> Refresh Carts</button>
+            </div>
+        </div>
+
+        <!-- SECTION 3: SUBSCRIBER MANAGER -->
+        <h3 style="margin-top: 30px;"><i class="fas fa-envelope"></i> Subscriber Manager</h3>
+        <table class="data-table">
+            <thead><tr><th>Email Address</th><th>Action</th></tr></thead>
+            <tbody id="subscriberList"></tbody>
+        </table>
+
+        <!-- SECTION 4: ARTIST LINEUP (CRUD) -->
+        <h3 style="margin-top: 40px;"><i class="fas fa-microphone-alt"></i> Artist Lineup (CRUD)</h3>
+        <table class="data-table">
+            <thead><tr><th>ID</th><th>Name</th><th>Image Preview</th><th>Remove</th></tr></thead>
+            <tbody id="artistListAdmin"></tbody>
+        </table>
+
+        <!-- SECTION 5: ADD NEW ARTIST -->
+        <div class="edit-artist-section">
+            <h4>➕ Add New Artist</h4>
+            <input type="text" id="newArtistName" class="admin-input" placeholder="Artist name">
+            <input type="text" id="newArtistImg" class="admin-input" placeholder="Image URL">
+            <button id="addArtistBtn" class="admin-submit"><i class="fas fa-plus-circle"></i> Add Artist</button>
+        </div>
+
+        <!-- SECTION 6: TICKET EDITOR -->
+        <div class="edit-artist-section">
+            <h4>💎 Ticket Editor (Price & Features)</h4>
+            <div id="ticketAdminControls"></div>
+            <p style="margin-top:18px; opacity:0.6;"><i class="fas fa-sync-alt"></i> Any update reflects instantly on main page and all carts.</p>
+        </div>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-msg">✅ Done</div>
+
+<script src="script.js"></script>
+</body>
+</html>

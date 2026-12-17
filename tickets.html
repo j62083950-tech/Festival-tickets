@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickets - Tomorrowland Thailand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="color.css">
+</head>
+<body>
+<div class="cosmic-bg"></div>
+
+<header>
+    <div class="logo">✨ TOMORROWLAND THAILAND</div>
+    <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="tickets.html">Tickets</a>
+    <a href="lineup.html">Lineup</a>
+    <a href="contact.html">Connect</a>
+    <span id="userInfoSpan" style="color: #0dbb7a; font-weight: 600;"></span>
+    <a href="#" id="loginLink" style="color: #0dbb7a;">Login</a>
+    <a href="#" id="registerLink" style="color: #facc15;">Register</a>
+    <a href="#" id="logoutLink" style="color: #ff6688; display: none;">Logout</a>
+    <a href="#" id="openAdminBtn" class="admin-link"><i class="fas fa-crown"></i> Admin</a>
+    <a href="cart.html" class="cart-icon" style="position: relative;">
+        <i class="fas fa-shopping-cart"></i> 
+        <span id="navCartBadge" class="cart-badge" style="display: none;">0</span>
+    </a>
+</nav>
+    <button class="buy-btn" onclick="window.location.href='tickets.html'"><i class="fas fa-ticket-alt"></i> Get Tickets</button>
+</header>
+
+<section class="page-banner">
+    <h1>SECURE YOUR JOURNEY</h1>
+    <p>Choose your level of access and prepare to enter a world of magic, unity, and unforgettable memories.</p>
+</section>
+
+<section class="tickets" id="tickets" style="padding-top: 80px;">
+    <div class="ticket-container" id="ticketContainer"></div>
+</section>
+
+<section class="info-section">
+    <div class="info-grid">
+        <div class="info-card">
+            <h3><i class="fas fa-id-card"></i> Personalization</h3>
+            <p>Every ticket must be personalized. Name changes are strictly prohibited after the personalization window closes. Please ensure your ID matches the name on the ticket upon entry.</p>
+        </div>
+        <div class="info-card">
+            <h3><i class="fas fa-campground"></i> DreamVille Access</h3>
+            <p>Standard festival passes do not include DreamVille access. You must purchase a specific DreamVille package to gain access to the official camping grounds and the pre-party.</p>
+        </div>
+        <div class="info-card">
+            <h3><i class="fas fa-ban"></i> Age Restrictions</h3>
+            <p>Tomorrowland Thailand is strictly a 13+ event. There will be loud music and children cannot enter the concert because of this. No exceptions will be made, even if accompanied by an adult.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Tomorrowland Thailand — Unity. Euphoria. Eternal Magic.</p>
+</footer>
+
+<!-- NEXUS LOGIN MODAL -->
+<div id="nexusModal" class="nexus-modal">
+    <div class="nexus-card">
+        <h1><i class="fas fa-shield-alt"></i> NEXUS ACCESS</h1>
+        <p>Authorized personnel only.</p>
+        <input type="text" id="loginUsername" class="nexus-input" placeholder="Username" autocomplete="off">
+        <input type="password" id="loginPassword" class="nexus-input" placeholder="Password">
+        <button id="nexusLoginBtn" class="nexus-btn"><i class="fas fa-key"></i> Initialize</button>
+        <div id="loginErrorMsg" class="error-msg"></div>
+        <a href="#" id="closeNexusBtn" class="return-link">← Return to Main Site</a>
+    </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="admin-panel">
+    <div class="admin-container">
+        <div class="admin-header">
+            <h2><i class="fas fa-database"></i> ADMIN NEXUS · COMPLETE CONTROL</h2>
+            <div class="admin-header-buttons">
+                <button class="admin-logout-btn" id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                <button class="close-admin" id="closeAdminBtn"><i class="fas fa-times-circle"></i> Close Dashboard</button>
+            </div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><h3>📧 Subscribers</h3><p id="subCount" style="font-size:2rem;">0</p></div>
+            <div class="stat-card"><h3>🎫 Total Sales</h3><p id="soldCount" style="font-size:2rem;">0</p></div>
+            <div class="stat-card"><h3>🎤 Artists</h3><p id="artistCount" style="font-size:2rem;">0</p></div>
+            <div class="stat-card"><h3>🛒 Active Carts</h3><p id="cartCount" style="font-size:2rem;">0</p></div>
+        </div>
+        <div class="edit-artist-section">
+            <h3><i class="fas fa-shopping-cart"></i> 🛒 ALL USER CARTS</h3>
+            <div id="allCartsContainer" style="max-height: 400px; overflow-y: auto;"></div>
+            <div style="margin-top: 15px;">
+                <button id="clearAllCartsBtn" class="admin-submit" style="background: #ff4466;"><i class="fas fa-trash-alt"></i> Clear All Carts</button>
+                <button id="refreshCartsBtn" class="admin-submit"><i class="fas fa-sync-alt"></i> Refresh Carts</button>
+            </div>
+        </div>
+        <h3><i class="fas fa-envelope"></i> Subscriber Manager</h3>
+        <table class="data-table"><thead><tr><th>Email Address</th><th>Action</th></tr></thead><tbody id="subscriberList"></tbody></table>
+        <h3><i class="fas fa-microphone-alt"></i> Artist Lineup (CRUD)</h3>
+        <table class="data-table"><thead><tr><th>ID</th><th>Name</th><th>Image Preview</th><th>Remove</th></tr></thead><tbody id="artistListAdmin"></tbody></table>
+        <div class="edit-artist-section">
+            <h4>➕ Add New Artist</h4>
+            <input type="text" id="newArtistName" class="admin-input" placeholder="Artist name">
+            <input type="text" id="newArtistImg" class="admin-input" placeholder="Image URL">
+            <button id="addArtistBtn" class="admin-submit"><i class="fas fa-plus-circle"></i> Add Artist</button>
+        </div>
+        <div class="edit-artist-section">
+            <h4>💎 Ticket Editor (Price & Features)</h4>
+            <div id="ticketAdminControls"></div>
+        </div>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-msg">✅ Done</div>
+
+<script src="script.js"></script>
+</body>
+</html>
